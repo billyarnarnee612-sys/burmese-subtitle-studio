@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Burmese Subtitle Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">စာ</span><div><h1>Burmese Subtitle Studio</h1><span class="tag">FREE • OPEN SOURCE • OFFLINE</span></div></div>
+    <div class="actions"><button id="openSrt" class="secondary">Import SRT</button><button id="saveSrt" class="primary">Export SRT <span aria-hidden="true">↓</span></button></div>
+  </header>
+  <main class="workspace">
+    <section class="intro">
+      <div><p class="eyebrow">YOUR LOCAL SUBTITLE EDITOR</p><h2 lang="my">မြန်မာစာတန်းထိုး လွယ်လွယ်လုပ်မယ်။</h2><p>Bring your videos and Burmese captions together. Your files stay on this device.</p></div>
+      <div class="intro-metrics"><span id="cueCount">0 captions</span><span id="durationLabel">00:00:00</span><span id="saveStatus" role="status">Ready</span></div>
+    </section>
+    <div class="grid">
+      <section class="panel preview-panel" aria-labelledby="previewHeading">
+        <div class="panel-head"><div><p class="eyebrow">01 • PREVIEW</p><h3 id="previewHeading">Video & captions</h3></div><button id="openVideo" class="small primary">Choose video</button></div>
+        <p id="videoName" class="hint">No video loaded · Choose a local video to preview timing.</p>
+        <div class="video-stage" id="videoStage">
+          <div id="placeholder" class="placeholder"><span class="film" aria-hidden="true">▱</span><strong>Video preview</strong><span>Load a local video, or try the sample captions below.</span></div>
+          <video id="video" controls playsinline preload="metadata" hidden></video>
+          <div id="captionOverlay" class="caption-overlay" lang="my" aria-live="off"></div>
+        </div>
+        <div class="preview-tools">
+          <label for="previewTime">Preview time</label><div class="time-input"><input id="previewTime" aria-label="Preview time" type="text" placeholder="00:00:00,000" value="00:00:00,000"><button id="seekPreview" class="secondary small">Go</button></div>
+          <label for="previewSize">Frame</label><select id="previewSize"><option value="portrait">9:16 portrait</option><option value="landscape">16:9 landscape</option><option value="square">1:1 square</option></select>
+          <label for="captionColor">Preview color</label><select id="captionColor"><option value="yellow">Yellow</option><option value="white">White</option></select>
+        </div>
+        <p class="hint">Preview styling is for reference only; SRT files contain text and timing, not colors or burned-in captions.</p>
+      </section>
+      <section class="panel editor-panel" aria-labelledby="editorHeading">
+        <div class="panel-head"><div><p class="eyebrow">02 • EDIT</p><h3 id="editorHeading">Caption timeline</h3></div><button id="addCue" class="primary small">+ Add caption</button></div>
+        <div class="project-tools">
+          <label for="projectName">Project name</label><input id="projectName" type="text" maxlength="120" value="Untitled subtitles">
+          <div class="button-row"><button id="loadProject" class="secondary small">Open project</button><button id="saveProject" class="secondary small">Save project (.json)</button><button id="sample" class="secondary small">Try sample</button></div>
+        </div>
+        <div class="offset-row"><label for="offset">Shift all cues (seconds)</label><input id="offset" type="number" step="0.1" value="0" inputmode="decimal"><button id="shift" class="secondary small">Apply</button><button id="sortCues" class="secondary small">Sort</button></div>
+        <p class="hint">Use HH:MM:SS,mmm. Set Start and End from the current preview time, or type them manually.</p>
+        <div id="validation" class="validation" role="status"></div>
+        <div id="cues" class="cue-list"></div>
+      </section>
+    </div>
+  </main>
+  <footer><span>MIT-licensed editor • Noto Sans Myanmar font (SIL OFL 1.1)</span><span>No logins, tracking, uploads or API keys. Export a backup before clearing browser data.</span></footer>
+  <input id="videoFile" type="file" accept="video/*" hidden>
+  <input id="srtFile" type="file" accept=".srt,text/plain" hidden>
+  <input id="projectFile" type="file" accept=".json,application/json" hidden>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
